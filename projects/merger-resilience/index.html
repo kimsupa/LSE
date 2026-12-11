@@ -66,6 +66,13 @@ dialog.method-dialog{width:930px;max-width:min(930px,calc(100vw - 32px))}
 @media(max-width:600px){.scope small{white-space:normal}}
 .downloads{border-top:1px solid var(--rule);padding:19px 0 28px;scroll-margin-top:18px}
 .downloads h2{margin:0 0 6px;color:var(--brand);font-size:16px;font-weight:650}
+.pack-table{width:100%;max-width:680px;border-collapse:collapse;margin-top:14px;text-align:left;font-size:14px}
+.pack-table th,.pack-table td{padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:middle}
+.pack-table thead th{font-weight:500;font-size:12px;color:var(--muted)}
+.pack-table tbody th{font-weight:600;color:var(--ink)}
+.pack-table a{display:inline-flex;align-items:center;min-height:32px;text-underline-offset:3px}
+.downloads p{color:var(--muted);margin:2px 0;font-size:14px}
+@media(max-width:450px){.pack-table th,.pack-table td{padding-right:6px}.pack-table a{min-height:40px}}
 .download-links{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0;padding:0;list-style:none}
 .download-links a{display:inline-flex;min-height:44px;align-items:center;text-underline-offset:3px;font-weight:600}
 .scope .workbook-jump{font-size:13px;font-weight:650;text-underline-offset:3px;justify-self:start}
@@ -74,7 +81,7 @@ dialog.method-dialog{width:930px;max-width:min(930px,calc(100vw - 32px))}
 <body>
 <header><div class="mast"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 16L5 6m11 10L27 6M16 16L5 26m11-10 11 10"/><circle cx="16" cy="16" r="5" fill="#f7f7f1"/><circle cx="5" cy="6" r="3"/><circle cx="27" cy="6" r="3"/><circle cx="5" cy="26" r="3"/><circle cx="27" cy="26" r="3"/></g></svg><div class="site-title" id="site"></div></div><div class="tools"><button class="jump" id="jump"></button></div></header>
 <main class="shell">
-<div class="intro"><div class="scope"><strong id="scope"></strong><small id="geo"></small><button type="button" id="openMethod" class="method-open" aria-haspopup="dialog" aria-controls="dialog"><span id="methodLabel"></span><span aria-hidden="true">↗</span></button><a class="workbook-jump" href="#downloads">Excel workbooks</a></div><p class="hint" id="hint"></p></div>
+<div class="intro"><div class="scope"><strong id="scope"></strong><small id="geo"></small><button type="button" id="openMethod" class="method-open" aria-haspopup="dialog" aria-controls="dialog"><span id="methodLabel"></span><span aria-hidden="true">↗</span></button><a class="workbook-jump" href="#downloads">Workbooks and sources</a></div><p class="hint" id="hint"></p></div>
 <section class="geo-section" aria-labelledby="geo-name">
 <button type="button" id="geo-supply" class="geo-main" aria-haspopup="dialog"><span class="geo-kicker" id="geo-name"></span><span class="geo-title"><strong id="geo-title"></strong><span aria-hidden="true" class="arrow">↗</span></span><span class="geo-cases"><span class="geo-case"><b>JERA / EDF Trading</b><span id="geo-jera"></span></span><span class="geo-case"><b>Fortum / Uniper</b><span id="geo-uniper"></span></span></span></button>
 <button type="button" class="geo-policy" id="geo-policy" aria-haspopup="dialog"><strong><span id="geo-control-title"></span> <span aria-hidden="true">↗</span></strong><span id="geo-policy-copy"></span></button>
@@ -82,13 +89,14 @@ dialog.method-dialog{width:930px;max-width:min(930px,calc(100vw - 32px))}
 <section class="canvas" id="canvas" aria-labelledby="question"><svg id="threads" aria-hidden="true"></svg><div class="hub" id="hub"><h1 id="question"></h1></div></section>
 <details class="directory" id="directory"><summary id="indexTitle"></summary><div class="filters"><label><span id="searchLabel"></span><input id="search" type="search" autocomplete="off"></label><label><span id="sectorLabel"></span><select id="sector"></select></label></div><p class="count" id="cnt" aria-live="polite"></p><ul class="case-list" id="caseList"></ul><p class="empty" id="empty" hidden></p></details>
 <section id="downloads" class="downloads" aria-labelledby="downloads-title">
-<h2 id="downloads-title">Download the case workbooks (.xlsx)</h2>
-<ul class="download-links">
-<li><a download href="workbooks/Banking_Mergers_25_Cases_EN.xlsx">Banking</a></li>
-<li><a download href="workbooks/Retail_Mergers_25_Cases_EN.xlsx">Retail</a></li>
-<li><a download href="workbooks/Telecoms_Mergers_25_Cases_EN.xlsx">Telecoms</a></li>
-<li><a download href="workbooks/Energy_Mergers_25_Cases_EN.xlsx">Energy</a></li>
-</ul>
+<h2 id="downloads-title">Case workbooks and source documents</h2>
+<p>Each workbook covers 25 cases. Each ZIP contains source documents and selected extracts for offline reading. The index links to every original publication by case.</p>
+<table class="pack-table"><thead><tr><th scope="col">Sector</th><th scope="col">Workbook</th><th scope="col">Source documents</th></tr></thead><tbody>
+<tr><th scope="row">Banking</th><td><a download aria-label="Download the Banking case workbook" href="workbooks/Banking_Mergers_25_Cases_EN.xlsx">Excel</a></td><td><a download aria-label="Download Banking source documents" href="sources/Banking_Source_Documents.zip">ZIP · 6.8 MB</a></td></tr>
+<tr><th scope="row">Retail</th><td><a download aria-label="Download the Retail case workbook" href="workbooks/Retail_Mergers_25_Cases_EN.xlsx">Excel</a></td><td><a download aria-label="Download Retail source documents" href="sources/Retail_Source_Documents.zip">ZIP · 9.7 MB</a></td></tr>
+<tr><th scope="row">Telecoms</th><td><a download aria-label="Download the Telecoms case workbook" href="workbooks/Telecoms_Mergers_25_Cases_EN.xlsx">Excel</a></td><td><a download aria-label="Download Telecoms source documents" href="sources/Telecoms_Source_Documents.zip">ZIP · 1.1 MB</a></td></tr>
+<tr><th scope="row">Energy</th><td><a download aria-label="Download the Energy case workbook" href="workbooks/Energy_Mergers_25_Cases_EN.xlsx">Excel</a></td><td><a download aria-label="Download Energy source documents" href="sources/Energy_Source_Documents.zip">ZIP · 4.4 MB</a></td></tr>
+</tbody></table>
 </section>
 </main>
 <dialog id="dialog" aria-labelledby="detailTitle"><div class="dhead"><button id="back" hidden></button><button class="close" id="close"></button></div><div class="detail" id="detail"></div></dialog>
